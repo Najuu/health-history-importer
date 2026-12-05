@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zurück</string>
+    <string name="more">Weitere Optionen</string>
+    <string name="next">Weiter</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="title_connect">Mit Health Connect verbinden</string>
+    <string name="title_choose">Daten auswählen</string>
+    <string name="title_preview">Vor dem Import prüfen</string>
+    <string name="title_importing">Import läuft…</string>
+    <string name="title_done">Fertig</string>
+    <string name="title_privacy">Datenschutzerklärung</string>
+
+    <string name="kind_steps">Schritte</string>
+    <string name="kind_workouts">Trainings</string>
+    <string name="kind_sleep">Schlaf</string>
+    <string name="kind_weight">Gewicht</string>
+    <string name="kind_periods">Perioden</string>
+    <string name="kind_flow">Blutungsstärke</string>
+
+    <string name="menu_duplicates">Duplikate der letzten Tage entfernen</string>
+    <string name="menu_remove_all">Alles entfernen, was diese App importiert hat</string>
+    <string name="menu_privacy">Datenschutzerklärung</string>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Deine Gesundheitsdaten in Health Connect</string>
+    <string name="welcome_body">Neue App oder neues Handy? Diese App überträgt den Verlauf aus dem Export deiner alten App nach Health Connect, damit Apps wie Google Fit, Fitbit oder Samsung Health ihn sehen.</string>
+    <string name="welcome_supported">Unterstützte Exporte</string>
+    <string name="welcome_samsung">Samsung Health: Schritte, Trainings, Schlaf und Gewicht</string>
+    <string name="welcome_period">Period-Calendar-Backup: Perioden und Blutungsstärke</string>
+    <string name="welcome_privacy">Alles bleibt auf deinem Handy. Die App hat keinen Internetzugriff und sammelt oder teilt keine Daten.</string>
+    <string name="welcome_start">Los geht\'s</string>
+
+    <!-- Connect -->
+    <string name="connect_body">Die App braucht die Erlaubnis, diese Datentypen in Health Connect zu schreiben. Sie liest sie auch, damit nichts doppelt eingetragen wird.</string>
+    <string name="connect_allow">Zugriff erlauben</string>
+    <string name="connect_granted">Erlaubt</string>
+    <string name="connect_not_granted">Nicht erlaubt</string>
+    <string name="connect_partial">Du kannst trotzdem weitermachen. Datentypen ohne Erlaubnis werden übersprungen.</string>
+    <string name="connect_open_settings">Health-Connect-Einstellungen öffnen</string>
+    <string name="hc_unavailable_title">Health Connect ist nicht verfügbar</string>
+    <string name="hc_unavailable_body">Dieses Handy unterstützt Health Connect nicht. Nötig sind Android 9 oder neuer mit Google-Play-Diensten.</string>
+    <string name="hc_update_title">Health Connect muss aktualisiert werden</string>
+    <string name="hc_update_body">Installiere oder aktualisiere Health Connect im Play Store und komm dann zu dieser App zurück.</string>
+    <string name="hc_update_button">Play Store öffnen</string>
+
+    <!-- Choose -->
+    <string name="choose_body">Wähle den Export, den du importieren möchtest. Du siehst vorher, was gefunden wurde.</string>
+    <string name="choose_samsung_title">Samsung-Health-Export</string>
+    <string name="choose_samsung_body">Gehe in Samsung Health zu Einstellungen › Persönliche Daten herunterladen. Wähle dann den erstellten Ordner (meist Download › Samsung Health › samsunghealth_…). Die App findet die richtigen Dateien selbst.</string>
+    <string name="choose_folder">Ordner wählen</string>
+    <string name="choose_period_title">Period-Calendar-Backup</string>
+    <string name="choose_period_body">Entpacke das Backup zuerst und wähle dann cyclesData_device.json und dayEntries_device.json. Einzelne Samsung-Health-CSV-Dateien gehen hier auch.</string>
+    <string name="choose_files">Dateien wählen</string>
+    <string name="choose_nothing_found">In diesem Ordner wurden keine unterstützten Dateien gefunden. Wähle den Ordner mit den Samsung-Health-CSV-Dateien.</string>
+    <string name="choose_not_supported">Diese Dateien werden nicht unterstützt: %1$s</string>
+    <string name="busy_reading">Dateien werden gelesen…</string>
+    <string name="busy_checking">Prüfe, was schon in Health Connect ist…</string>
+
+    <!-- Preview -->
+    <string name="preview_body">Das wurde gefunden. Entferne den Haken bei allem, was du nicht importieren möchtest.</string>
+    <string name="preview_count">%1$d Einträge</string>
+    <string name="preview_no_permission">Keine Erlaubnis für diesen Datentyp. Erlaube ihn auf der Health-Connect-Seite.</string>
+    <string name="preview_skipped_others">%1$d Einträge übersprungen: Eine andere App hat für diese Zeiten in den letzten %2$d Tagen schon Daten.</string>
+    <string name="preview_merged">%1$d überlappende Kopien in der Datei zusammengeführt.</string>
+    <string name="preview_unconfirmed">%1$d vorhergesagte (nicht bestätigte) Perioden ignoriert.</string>
+    <string name="preview_unreadable">%1$d Einträge übersprungen, weil Datum oder Uhrzeit nicht lesbar war.</string>
+    <string name="preview_unknown_workouts">Unbekannte Trainingsarten, gespeichert als „Anderes Training“: %1$s</string>
+    <string name="preview_first_entries">Erste Einträge – vergleiche sie mit deiner alten App:</string>
+    <string name="preview_unrecognised">Nicht erkannt: %1$s</string>
+    <string name="preview_import">%1$d Einträge importieren</string>
+
+    <string name="entry_steps">%1$s: %2$d Schritte</string>
+    <string name="entry_weight">%1$s: %2$.1f kg</string>
+    <string name="flow_light">leicht</string>
+    <string name="flow_medium">mittel</string>
+    <string name="flow_heavy">stark</string>
+    <string name="flow_unknown">unbekannt</string>
+
+    <!-- Importing / done -->
+    <string name="importing_body">Bitte lass die App geöffnet, bis der Import fertig ist.</string>
+    <string name="done_headline">Import abgeschlossen</string>
+    <string name="done_headline_problems">Einige Einträge konnten nicht importiert werden</string>
+    <string name="done_written">%1$d geschrieben</string>
+    <string name="done_rejected">%1$d von Health Connect abgelehnt</string>
+    <string name="done_note">Denselben Export noch einmal zu importieren erzeugt keine Duplikate: Vorhandene Einträge werden nicht erneut angelegt.</string>
+    <string name="done_open_hc">Health Connect öffnen</string>
+    <string name="done_more">Weitere Daten importieren</string>
+
+    <!-- Clean-up -->
+    <string name="busy_removing_duplicates">Suche nach Duplikaten…</string>
+    <string name="busy_removing_all">Importierte Daten werden entfernt…</string>
+    <string name="duplicates_none">Keine Duplikate gefunden. Nichts wurde entfernt.</string>
+    <string name="remove_all_title">Alle importierten Daten entfernen?</string>
+    <string name="remove_all_text">Damit wird jeder Eintrag gelöscht, den diese App in Health Connect geschrieben hat. Daten anderer Apps bleiben unberührt. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="remove_all_confirm">Entfernen</string>
+    <string name="remove_all_none">Es gab keine Daten dieser App zum Entfernen.</string>
+    <string name="removed_summary">Entfernt:</string>
+    <string name="error_generic">Etwas ist schiefgelaufen: %1$s</string>
+
+    <!-- Privacy policy -->
+    <string name="privacy_intro">Health History Importer überträgt Gesundheitsdaten aus Exportdateien, die du auswählst, nach Health Connect auf deinem Handy. Die App ist so gebaut, dass deine Daten dein Gerät nie verlassen.</string>
+    <string name="privacy_data_title">Worauf die App zugreift</string>
+    <string name="privacy_data_body">Nur auf die Dateien oder den Ordner, die du auswählst, und auf die Health-Connect-Datentypen, die du erlaubst: Schritte, Trainings, Schlaf, Gewicht und Menstruation (Perioden und Blutungsstärke).</string>
+    <string name="privacy_use_title">Wofür sie verwendet werden</string>
+    <string name="privacy_use_body">Einträge aus deinem Export werden in Health Connect geschrieben. Vorhandene Daten liest die App nur, um nichts doppelt einzutragen und um auf Wunsch ihre eigenen Einträge zu entfernen.</string>
+    <string name="privacy_storage_title">Speicherung und Weitergabe</string>
+    <string name="privacy_storage_body">Die App hat keine Internetberechtigung. Sie lädt nichts hoch, verkauft oder teilt keine Daten, behält keine Kopien und enthält keine Werbung, Analyse oder Tracking.</string>
+    <string name="privacy_delete_title">Daten entfernen</string>
+    <string name="privacy_delete_body">Nutze im Menü „Alles entfernen, was diese App importiert hat“ oder lösche die Daten in Health Connect. Die Berechtigungen der App kannst du jederzeit in Health Connect widerrufen.</string>
+</resources>

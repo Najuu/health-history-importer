@@ -1,0 +1,21 @@
+# Build output and local settings
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+
+# Health data: never commit exports or backups
+*.csv
+*.zip
+*.json
+cyclesData*.json
+dayEntries*.json
+
+# Old personal notes
+README-original.md
