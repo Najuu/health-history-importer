@@ -112,13 +112,13 @@ fun App(vm: ImportViewModel, onExit: () -> Unit) {
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (state.screen) {
-                Screen.WELCOME -> WelcomeScreen(onStart = vm::finishWelcome, onPrivacy = { vm.go(Screen.PRIVACY) })
+                Screen.WELCOME -> WelcomeScreen(state.hasImported, onStart = vm::finishWelcome, onRemoveAll = { confirmRemoveAll = true }, onFixDoubles = vm::removeDuplicates, onPrivacy = { vm.go(Screen.PRIVACY) })
                 Screen.CONNECT -> ConnectScreen(state, vm)
-                Screen.CHOOSE -> ChooseScreen(state, vm, onFixDoubles = vm::removeDuplicates, onRemoveAll = { confirmRemoveAll = true })
+                Screen.CHOOSE -> ChooseScreen(state, vm)
                 Screen.PREVIEW -> PreviewScreen(state, vm)
                 Screen.IMPORTING -> ImportingScreen(state)
                 Screen.DONE -> DoneScreen(state, onMore = { vm.go(Screen.CHOOSE) }, onOpenHc = { openHealthConnect(context) },
-                    onFixDoubles = vm::removeDuplicates, onRemoveAll = { confirmRemoveAll = true })
+                    onFixDoubles = vm::removeDuplicates)
                 Screen.PRIVACY -> PrivacyPolicy(Modifier.fillMaxSize())
             }
             state.busy?.let { BusyOverlay(it) }
@@ -210,13 +210,14 @@ private fun InfoRow(icon: ImageVector, text: String) {
 // ------------------------------------------------------------------ welcome
 
 @Composable
-private fun WelcomeScreen(onStart: () -> Unit, onPrivacy: () -> Unit) {
+private fun WelcomeScreen(hasImported: Boolean, onStart: () -> Unit, onRemoveAll: () -> Unit, onFixDoubles: () -> Unit, onPrivacy: () -> Unit) {
     Page(actions = {
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.welcome_start)) }
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(if (hasImported) R.string.done_more else R.string.welcome_start)) }
         TextButton(onClick = onPrivacy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.menu_privacy)) }
     }) {
         Text(stringResource(R.string.welcome_headline), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.welcome_body), style = MaterialTheme.typography.bodyLarge)
+        if (hasImported) ManageCard(onFixDoubles, onRemoveAll)
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.welcome_supported), style = MaterialTheme.typography.titleMedium)
@@ -306,7 +307,7 @@ private fun ConnectScreen(state: UiState, vm: ImportViewModel) {
 // ------------------------------------------------------------------ choose
 
 @Composable
-private fun ChooseScreen(state: UiState, vm: ImportViewModel, onFixDoubles: () -> Unit, onRemoveAll: () -> Unit) {
+private fun ChooseScreen(state: UiState, vm: ImportViewModel) {
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) vm.loadFolder(uri)
     }
@@ -343,7 +344,6 @@ private fun ChooseScreen(state: UiState, vm: ImportViewModel, onFixDoubles: () -
                 Text(it, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
             }
         }
-        if (state.hasImported) ManageCard(onFixDoubles, onRemoveAll)
     }
 }
 
@@ -497,7 +497,7 @@ private fun ImportingScreen(state: UiState) {
 }
 
 @Composable
-private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit, onFixDoubles: () -> Unit, onRemoveAll: () -> Unit) {
+private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit, onFixDoubles: () -> Unit) {
     val failed = state.results.any { it.written == 0 && it.rejected > 0 }
     Page(actions = {
         Button(onClick = onOpenHc, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.done_open_hc)) }
@@ -530,7 +530,9 @@ private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit,
             }
         }
         Text(stringResource(R.string.done_note), style = MaterialTheme.typography.bodyMedium)
-        if (state.hasImported) ManageCard(if (state.recentOverlap) onFixDoubles else null, onRemoveAll)
+        if (state.recentOverlap) OutlinedButton(onClick = onFixDoubles, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.manage_fix_doubles))
+        }
     }
 }
 
