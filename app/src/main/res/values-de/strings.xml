@@ -47,14 +47,14 @@
     <string name="hc_update_button">Play Store öffnen</string>
 
     <!-- Choose -->
-    <string name="choose_body">Wähle den Export, den du importieren möchtest. Du siehst vorher, was gefunden wurde.</string>
-    <string name="choose_samsung_title">Samsung-Health-Export</string>
-    <string name="choose_samsung_body">Gehe in Samsung Health zu Einstellungen › Persönliche Daten herunterladen. Wähle dann den erstellten Ordner (meist Download › Samsung Health › samsunghealth_…). Die App findet die richtigen Dateien selbst.</string>
-    <string name="choose_folder">Ordner wählen</string>
-    <string name="choose_period_title">Period-Calendar-Backup</string>
-    <string name="choose_period_body">Entpacke das Backup zuerst und wähle dann cyclesData_device.json und dayEntries_device.json. Einzelne Samsung-Health-CSV-Dateien gehen hier auch.</string>
+    <string name="choose_body">Zwei Schritte: Exportiere zuerst die Daten aus der alten App und wähle den Export dann hier aus. Du siehst vorher, was gefunden wurde.</string>
+    <string name="choose_samsung_title">Samsung Health</string>
+    <string name="choose_samsung_body">Wähle die CSV-Dateien aus dem Export-Unterordner (nicht den Ordner Download selbst).</string>
+    <string name="choose_folder">Export-Ordner wählen</string>
+    <string name="choose_period_title">Period-Calendar-Backup (cyclesData / dayEntries JSON)</string>
+    <string name="choose_period_body">Wähle beide JSON-Dateien aus dem entpackten Backup.</string>
     <string name="choose_files">Dateien wählen</string>
-    <string name="choose_nothing_found">In diesem Ordner wurden keine unterstützten Dateien gefunden. Wähle den Ordner mit den Samsung-Health-CSV-Dateien.</string>
+    <string name="choose_nothing_found">Es wurden keine unterstützten Dateien gefunden. Öffne den Export-Unterordner selbst (z. B. samsunghealth_…) und tippe auf „Diesen Ordner verwenden“, oder wähle mit „Stattdessen Dateien wählen“ die CSV-Dateien direkt aus.</string>
     <string name="choose_not_supported">Diese Dateien werden nicht unterstützt: %1$s</string>
     <string name="busy_reading">Dateien werden gelesen…</string>
     <string name="busy_checking">Prüfe, was schon in Health Connect ist…</string>
@@ -88,6 +88,24 @@
     <string name="done_note">Denselben Export noch einmal zu importieren erzeugt keine Duplikate: Vorhandene Einträge werden nicht erneut angelegt.</string>
     <string name="done_open_hc">Health Connect öffnen</string>
     <string name="done_more">Weitere Daten importieren</string>
+
+    <string name="choose_files_instead">Stattdessen Ordner wählen</string>
+    <string name="choose_samsung_step1">Öffne Samsung Health › Einstellungen › Persönliche Daten herunterladen. Die Dateien landen in Download/Samsung Health/samsunghealth_…</string>
+    <string name="choose_samsung_step2">Komm hierher zurück und wähle die Dateien.</string>
+    <string name="choose_period_step1">Nutze in der Perioden-App den App-eigenen Export/das Backup. Es entsteht eine Zip-Datei: Entpacke sie mit „Eigene Dateien“ (evtl. wird das Passwort abgefragt, das die App anzeigt).</string>
+    <string name="choose_period_step2">Komm hierher zurück und wähle cyclesData_device.json und dayEntries_device.json.</string>
+    <string name="choose_period_supported">Unterstützt: das JSON-Backup mit cyclesData_device.json und dayEntries_device.json. Andere Perioden-Apps nutzen andere Formate und werden noch nicht unterstützt; ihre Dateien werden als „nicht erkannt“ gemeldet.</string>
+    <string name="manage_title">Importierte Daten verwalten</string>
+
+    <string name="choose_step1_title">Schritt 1: Daten exportieren</string>
+    <string name="choose_step2_title">Schritt 2: Dateien auswählen</string>
+    <string name="choose_samsung_pick">Wähle die CSV-Dateien im Export-Ordner (mehrere möglich). Der Typ jeder Datei wird automatisch erkannt.</string>
+    <string name="choose_samsung_folder_hint">Oder wähle den ganzen Ordner: Öffne Download › Samsung Health › samsunghealth_&lt;Name&gt;_&lt;Datum&gt; und tippe auf „Diesen Ordner verwenden“.</string>
+    <string name="period_format_unsupported">Dieses Perioden-Dateiformat wird nicht unterstützt.</string>
+    <string name="period_other_apps">Andere Perioden-Apps nutzen andere Formate und werden noch nicht unterstützt.</string>
+    <string name="preview_recognised">Erkannt: %1$s</string>
+    <string name="manage_fix_doubles">Doppelte letzte Tage bereinigen</string>
+    <string name="manage_remove_all">Alles entfernen, was diese App importiert hat</string>
 
     <!-- Clean-up -->
     <string name="busy_removing_duplicates">Suche nach Duplikaten…</string>

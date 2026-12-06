@@ -104,6 +104,17 @@ class HealthConnectWriter(private val context: Context) {
         removed
     }
 
+    /** True if this app has written at least one record (cheap: reads one record per kind). */
+    suspend fun hasImportedData(granted: Set<String>): Boolean = withContext(Dispatchers.IO) {
+        val everything = TimeRangeFilter.between(Instant.parse("1900-01-01T00:00:00Z"), Instant.now().plus(Duration.ofDays(400)))
+        val ours = setOf(DataOrigin(context.packageName))
+        DataKind.entries.any { kind ->
+            readPermission(kind) in granted && client.readRecords(
+                ReadRecordsRequest(recordType = kind.recordType, timeRangeFilter = everything, dataOriginFilter = ours, pageSize = 1)
+            ).records.isNotEmpty()
+        }
+    }
+
     /** Deletes every record this app ever wrote. Returns counts per kind. */
     suspend fun removeAllImported(granted: Set<String>): Map<DataKind, Int> = withContext(Dispatchers.IO) {
         val everything = TimeRangeFilter.between(Instant.parse("1900-01-01T00:00:00Z"), Instant.now().plus(Duration.ofDays(400)))

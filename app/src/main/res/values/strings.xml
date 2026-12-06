@@ -49,14 +49,14 @@
     <string name="hc_update_button">Open Play Store</string>
 
     <!-- Choose -->
-    <string name="choose_body">Pick the export you want to import. You will see what was found before anything is written.</string>
-    <string name="choose_samsung_title">Samsung Health export</string>
-    <string name="choose_samsung_body">In Samsung Health, go to Settings › Download personal data. Then choose the folder it created (usually Download › Samsung Health › samsunghealth_…). The app finds the right files on its own.</string>
-    <string name="choose_folder">Choose folder</string>
-    <string name="choose_period_title">Period Calendar backup</string>
-    <string name="choose_period_body">Unzip the backup first, then choose cyclesData_device.json and dayEntries_device.json. Single Samsung Health CSV files work here too.</string>
+    <string name="choose_body">Two steps: first export your data from the old app, then pick the export here. You will see what was found before anything is written.</string>
+    <string name="choose_samsung_title">Samsung Health</string>
+    <string name="choose_samsung_body">Pick the CSV files from the export subfolder (not the Download folder itself).</string>
+    <string name="choose_folder">Choose export folder</string>
+    <string name="choose_period_title">Period Calendar backup (cyclesData / dayEntries JSON)</string>
+    <string name="choose_period_body">Select both JSON files from the unzipped backup.</string>
     <string name="choose_files">Choose files</string>
-    <string name="choose_nothing_found">No supported files were found in this folder. Choose the folder that contains the Samsung Health CSV files.</string>
+    <string name="choose_nothing_found">No supported files were found. Open the export subfolder itself (e.g. samsunghealth_…) and tap \"Use this folder\", or use \"Choose files instead\" to select the CSV files directly.</string>
     <string name="choose_not_supported">These files are not supported: %1$s</string>
     <string name="busy_reading">Reading files…</string>
     <string name="busy_checking">Checking what is already in Health Connect…</string>
@@ -90,6 +90,25 @@
     <string name="done_note">Importing the same export again does not create duplicates: entries that already exist are not added again.</string>
     <string name="done_open_hc">Open Health Connect</string>
     <string name="done_more">Import more</string>
+
+    <string name="choose_files_instead">Choose folder instead</string>
+    <string name="choose_samsung_step1">Open Samsung Health › Settings › Download personal data. The files land in Download/Samsung Health/samsunghealth_…</string>
+    <string name="choose_samsung_step2">Come back here and pick the files.</string>
+    <!-- TODO: add the name of the supported period tracking app to the period texts below. -->
+    <string name="choose_period_step1">In the period app, use its in-app export/backup. It creates a zip: unzip it with My Files (it may ask for the password the app shows).</string>
+    <string name="choose_period_step2">Come back here and pick cyclesData_device.json and dayEntries_device.json.</string>
+    <string name="choose_period_supported">Supported: the JSON backup containing cyclesData_device.json and dayEntries_device.json. Other period apps use different formats and aren\'t supported yet; their files are reported as \"not recognised\".</string>
+    <string name="manage_title">Manage imported data</string>
+
+    <string name="choose_step1_title">Step 1: Export your data</string>
+    <string name="choose_step2_title">Step 2: Choose the files</string>
+    <string name="choose_samsung_pick">Choose the CSV files in the export folder (select several). Each file\'s type is detected automatically.</string>
+    <string name="choose_samsung_folder_hint">Or choose the whole folder: open Download › Samsung Health › samsunghealth_&lt;name&gt;_&lt;date&gt;, then tap \"Use this folder\".</string>
+    <string name="period_format_unsupported">This period file format isn\'t supported.</string>
+    <string name="period_other_apps">Other period apps use different formats and aren\'t supported yet.</string>
+    <string name="preview_recognised">Recognised: %1$s</string>
+    <string name="manage_fix_doubles">Fix doubled recent days</string>
+    <string name="manage_remove_all">Remove everything this app imported</string>
 
     <!-- Clean-up -->
     <string name="busy_removing_duplicates">Looking for duplicates…</string>

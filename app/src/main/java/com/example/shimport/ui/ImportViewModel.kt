@@ -52,6 +52,14 @@ data class UiState(
     val previews: List<PreviewItem> = emptyList(),
     val unrecognised: List<String> = emptyList(),
     val chooseError: String? = null,
+    /** Names of picked files that were recognised in the last load. */
+    val recognised: List<String> = emptyList(),
+    /** A picked JSON file was not in the supported period backup format. */
+    val unsupportedJson: Boolean = false,
+    /** True once this app has written something to Health Connect. */
+    val hasImported: Boolean = false,
+    /** The last import skipped or merged entries overlapping recent days. */
+    val recentOverlap: Boolean = false,
     val progress: Map<DataKind, Progress> = emptyMap(),
     val results: List<ResultItem> = emptyList(),
     /** Text of an info dialog to show, e.g. the result of a clean-up. */
@@ -113,6 +121,8 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val granted = runCatching { writer.grantedPermissions() }.getOrDefault(emptySet())
             _state.update { it.copy(granted = granted) }
+            val has = runCatching { writer.hasImportedData(granted) }.getOrDefault(false)
+            _state.update { it.copy(hasImported = has) }
         }
     }
 
@@ -157,17 +167,21 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 val unrecognised = parsed.filter { it.second == null }.map { it.first }
+                val unsupportedJson = unrecognised.any { it.endsWith(".json", ignoreCase = true) }
+                val recognisedNames = parsed.filter { it.second != null }.map { it.first }
                 val data = parsed.mapNotNull { it.second }
                 if (data.isEmpty()) {
                     _state.update {
-                        it.copy(busy = null, chooseError = str(R.string.choose_not_supported, unrecognised.joinToString()))
+                        it.copy(busy = null, chooseError = str(R.string.choose_not_supported, unrecognised.joinToString()) +
+                            if (unsupportedJson) "\n" + str(R.string.period_format_unsupported) else "")
                     }
                     return@launch
                 }
                 _state.update { it.copy(busy = str(R.string.busy_checking)) }
                 val previews = buildPreviews(data)
                 _state.update {
-                    it.copy(busy = null, previews = previews, unrecognised = unrecognised, screen = Screen.PREVIEW)
+                    it.copy(busy = null, previews = previews, unrecognised = unrecognised,
+                        recognised = recognisedNames, unsupportedJson = unsupportedJson, screen = Screen.PREVIEW)
                 }
             } catch (e: Exception) {
                 _state.update { it.copy(busy = null, chooseError = str(R.string.error_generic, e.message ?: e::class.simpleName ?: "")) }
@@ -208,8 +222,9 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
     fun startImport() {
         val items = _state.value.previews.filter { it.included && it.records.isNotEmpty() }
         if (items.isEmpty()) return
+        val overlap = _state.value.previews.any { it.skippedOtherApps > 0 || it.mergedCopies > 0 }
         _state.update { s ->
-            s.copy(screen = Screen.IMPORTING, results = emptyList(),
+            s.copy(screen = Screen.IMPORTING, recentOverlap = overlap, results = emptyList(),
                 progress = items.associate { it.kind to Progress(0, it.records.size) })
         }
         viewModelScope.launch {
@@ -226,7 +241,7 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 _state.update { it.copy(progress = it.progress + (item.kind to Progress(total, total))) }
             }
-            _state.update { it.copy(screen = Screen.DONE, results = results, previews = emptyList()) }
+            _state.update { it.copy(screen = Screen.DONE, results = results, previews = emptyList(), hasImported = true) }
         }
     }
 
@@ -254,7 +269,8 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 str(R.string.error_generic, e.message ?: e::class.simpleName ?: "")
             }
-            _state.update { it.copy(busy = null, dialog = text) }
+            val has = runCatching { writer.hasImportedData(writer.grantedPermissions()) }.getOrDefault(false)
+            _state.update { it.copy(busy = null, dialog = text, hasImported = has) }
         }
     }
 }

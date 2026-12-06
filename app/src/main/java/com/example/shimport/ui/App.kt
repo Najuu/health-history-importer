@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -113,10 +114,11 @@ fun App(vm: ImportViewModel, onExit: () -> Unit) {
             when (state.screen) {
                 Screen.WELCOME -> WelcomeScreen(onStart = vm::finishWelcome, onPrivacy = { vm.go(Screen.PRIVACY) })
                 Screen.CONNECT -> ConnectScreen(state, vm)
-                Screen.CHOOSE -> ChooseScreen(state, vm)
+                Screen.CHOOSE -> ChooseScreen(state, vm, onFixDoubles = vm::removeDuplicates, onRemoveAll = { confirmRemoveAll = true })
                 Screen.PREVIEW -> PreviewScreen(state, vm)
                 Screen.IMPORTING -> ImportingScreen(state)
-                Screen.DONE -> DoneScreen(state, onMore = { vm.go(Screen.CHOOSE) }, onOpenHc = { openHealthConnect(context) })
+                Screen.DONE -> DoneScreen(state, onMore = { vm.go(Screen.CHOOSE) }, onOpenHc = { openHealthConnect(context) },
+                    onFixDoubles = vm::removeDuplicates, onRemoveAll = { confirmRemoveAll = true })
                 Screen.PRIVACY -> PrivacyPolicy(Modifier.fillMaxSize())
             }
             state.busy?.let { BusyOverlay(it) }
@@ -304,26 +306,34 @@ private fun ConnectScreen(state: UiState, vm: ImportViewModel) {
 // ------------------------------------------------------------------ choose
 
 @Composable
-private fun ChooseScreen(state: UiState, vm: ImportViewModel) {
+private fun ChooseScreen(state: UiState, vm: ImportViewModel, onFixDoubles: () -> Unit, onRemoveAll: () -> Unit) {
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) vm.loadFolder(uri)
     }
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) vm.loadFiles(uris)
     }
+    val samsungStart = remember {
+        DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download/Samsung Health")
+    }
     Page {
         Text(stringResource(R.string.choose_body), style = MaterialTheme.typography.bodyLarge)
         SourceCard(
             title = stringResource(R.string.choose_samsung_title),
-            body = stringResource(R.string.choose_samsung_body),
-            button = stringResource(R.string.choose_folder),
-            onClick = { folderPicker.launch(null) }
+            steps = listOf(stringResource(R.string.choose_samsung_step1), stringResource(R.string.choose_samsung_step2)),
+            pickHint = stringResource(R.string.choose_samsung_pick),
+            button = stringResource(R.string.choose_files),
+            onClick = { filePicker.launch(arrayOf("*/*")) },
+            secondaryHint = stringResource(R.string.choose_samsung_folder_hint),
+            secondaryButton = stringResource(R.string.choose_files_instead),
+            onSecondary = { folderPicker.launch(samsungStart) },
         )
         SourceCard(
             title = stringResource(R.string.choose_period_title),
-            body = stringResource(R.string.choose_period_body),
+            steps = listOf(stringResource(R.string.choose_period_step1), stringResource(R.string.choose_period_step2)),
+            pickHint = stringResource(R.string.choose_period_supported),
             button = stringResource(R.string.choose_files),
-            onClick = { filePicker.launch(arrayOf("*/*")) }
+            onClick = { filePicker.launch(arrayOf("*/*")) },
         )
         state.chooseError?.let {
             Card(
@@ -333,16 +343,49 @@ private fun ChooseScreen(state: UiState, vm: ImportViewModel) {
                 Text(it, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
             }
         }
+        if (state.hasImported) ManageCard(onFixDoubles, onRemoveAll)
     }
 }
 
 @Composable
-private fun SourceCard(title: String, body: String, button: String, onClick: () -> Unit) {
+private fun ManageCard(onFixDoubles: (() -> Unit)?, onRemoveAll: () -> Unit) {
+    ElevatedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.manage_title), style = MaterialTheme.typography.titleMedium)
+            if (onFixDoubles != null) OutlinedButton(onClick = onFixDoubles, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.manage_fix_doubles))
+            }
+            OutlinedButton(onClick = onRemoveAll, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.manage_remove_all))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SourceCard(
+    title: String,
+    steps: List<String>,
+    pickHint: String,
+    button: String,
+    onClick: () -> Unit,
+    secondaryHint: String? = null,
+    secondaryButton: String? = null,
+    onSecondary: () -> Unit = {},
+) {
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(body, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.choose_step1_title), style = MaterialTheme.typography.labelLarge)
+            Text(steps[0], style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.choose_step2_title), style = MaterialTheme.typography.labelLarge)
+            Text(steps[1], style = MaterialTheme.typography.bodyMedium)
+            Text(pickHint, style = MaterialTheme.typography.bodyMedium)
             FilledTonalButton(onClick = onClick, modifier = Modifier.align(Alignment.End)) { Text(button) }
+            if (secondaryHint != null && secondaryButton != null) {
+                Text(secondaryHint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedButton(onClick = onSecondary, modifier = Modifier.align(Alignment.End)) { Text(secondaryButton) }
+            }
         }
     }
 }
@@ -360,6 +403,17 @@ private fun PreviewScreen(state: UiState, vm: ImportViewModel) {
         ) {
             item { Text(stringResource(R.string.preview_body), style = MaterialTheme.typography.bodyLarge) }
             items(state.previews, key = { it.kind }) { item -> PreviewCard(item) { vm.setIncluded(item.kind, it) } }
+            if (state.recognised.isNotEmpty()) item {
+                Text(
+                    stringResource(R.string.preview_recognised, state.recognised.joinToString()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (state.unsupportedJson) item {
+                Text(stringResource(R.string.period_format_unsupported), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error)
+            }
             if (state.unrecognised.isNotEmpty()) item {
                 Text(
                     stringResource(R.string.preview_unrecognised, state.unrecognised.joinToString()),
@@ -443,7 +497,7 @@ private fun ImportingScreen(state: UiState) {
 }
 
 @Composable
-private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit) {
+private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit, onFixDoubles: () -> Unit, onRemoveAll: () -> Unit) {
     val failed = state.results.any { it.written == 0 && it.rejected > 0 }
     Page(actions = {
         Button(onClick = onOpenHc, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.done_open_hc)) }
@@ -476,6 +530,7 @@ private fun DoneScreen(state: UiState, onMore: () -> Unit, onOpenHc: () -> Unit)
             }
         }
         Text(stringResource(R.string.done_note), style = MaterialTheme.typography.bodyMedium)
+        if (state.hasImported) ManageCard(if (state.recentOverlap) onFixDoubles else null, onRemoveAll)
     }
 }
 
