@@ -29,7 +29,7 @@
     <string name="welcome_body">Neue App oder neues Handy? Diese App überträgt den Verlauf aus dem Export deiner alten App nach Health Connect, damit Apps wie Google Fit, Fitbit oder Samsung Health ihn sehen.</string>
     <string name="welcome_supported">Unterstützte Exporte</string>
     <string name="welcome_samsung">Samsung Health: Schritte, Trainings, Schlaf und Gewicht</string>
-    <string name="welcome_period">Period-Calendar-Backup: Perioden und Blutungsstärke</string>
+    <string name="welcome_period">Period-Tracker-and-Calendar-Backup: Perioden und Blutungsstärke</string>
     <string name="welcome_privacy">Alles bleibt auf deinem Handy. Die App hat keinen Internetzugriff und sammelt oder teilt keine Daten.</string>
     <string name="welcome_start">Los geht\'s</string>
 
@@ -51,7 +51,7 @@
     <string name="choose_samsung_title">Samsung Health</string>
     <string name="choose_samsung_body">Wähle die CSV-Dateien aus dem Export-Unterordner (nicht den Ordner Download selbst).</string>
     <string name="choose_folder">Export-Ordner wählen</string>
-    <string name="choose_period_title">Period-Calendar-Backup (Google-Play-App com.lbrc.PeriodCalendar)</string>
+    <string name="choose_period_title">Backup von Period Tracker and Calendar (von SimpleInnovation)</string>
     <string name="choose_period_body">Wähle beide JSON-Dateien aus dem entpackten Backup.</string>
     <string name="choose_files">Dateien wählen</string>
     <string name="choose_nothing_found">Es wurden keine unterstützten Dateien gefunden. Öffne den Export-Unterordner selbst (z. B. samsunghealth_…) und tippe auf „Diesen Ordner verwenden“, oder wähle mit „Stattdessen Dateien wählen“ die CSV-Dateien direkt aus.</string>
