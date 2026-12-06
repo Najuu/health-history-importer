@@ -101,6 +101,7 @@ fun App(vm: ImportViewModel, onExit: () -> Unit) {
                 actions = {
                     if (state.screen != Screen.IMPORTING) {
                         OverflowMenu(
+                            hasImported = state.hasImported,
                             onDuplicates = vm::removeDuplicates,
                             onRemoveAll = { confirmRemoveAll = true },
                             onPrivacy = { vm.go(Screen.PRIVACY) },
@@ -159,13 +160,13 @@ private fun titleFor(screen: Screen) = when (screen) {
 }
 
 @Composable
-private fun OverflowMenu(onDuplicates: () -> Unit, onRemoveAll: () -> Unit, onPrivacy: () -> Unit) {
+private fun OverflowMenu(hasImported: Boolean, onDuplicates: () -> Unit, onRemoveAll: () -> Unit, onPrivacy: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more)) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.menu_duplicates)) }, onClick = { open = false; onDuplicates() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.menu_remove_all)) }, onClick = { open = false; onRemoveAll() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.menu_duplicates)) }, enabled = hasImported, onClick = { open = false; onDuplicates() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.menu_remove_all)) }, enabled = hasImported, onClick = { open = false; onRemoveAll() })
             DropdownMenuItem(text = { Text(stringResource(R.string.menu_privacy)) }, onClick = { open = false; onPrivacy() })
         }
     }
