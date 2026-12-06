@@ -33,6 +33,7 @@
     <string name="welcome_samsung">Samsung Health: steps, workouts, sleep and weight</string>
     <string name="welcome_period">Period Tracker and Calendar backup: periods and flow</string>
     <string name="welcome_privacy">Everything stays on your phone. This app has no internet access and does not collect or share any data.</string>
+    <string name="welcome_backup_hint">Tip: back up your Health Connect data before importing.</string>
     <string name="welcome_start">Get started</string>
 
     <!-- Connect -->

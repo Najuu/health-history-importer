@@ -25,9 +25,12 @@ Notes:
 
 ## Disclaimer
 
-This app writes into your health records. It is provided "as is", without warranty of any kind.
+This app writes into your health records. It is provided "as is", without warranty of any kind
+(see [LICENSE](LICENSE)). It is not a medical app and gives no medical advice.
 **Back up your Health Connect data before importing**, and check the preview carefully. You can
 remove everything this app imported from its menu, but you use it at your own risk.
+
+This project is not affiliated with or endorsed by Samsung, Google or SimpleInnovation.
 
 ## Build
 

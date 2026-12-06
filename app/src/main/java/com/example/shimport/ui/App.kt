@@ -234,6 +234,7 @@ private fun WelcomeScreen(hasImported: Boolean, onStart: () -> Unit, onRemoveAll
                 InfoRow(Icons.Default.Lock, stringResource(R.string.welcome_privacy))
             }
         }
+        Text(stringResource(R.string.welcome_backup_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

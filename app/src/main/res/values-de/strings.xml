@@ -31,6 +31,7 @@
     <string name="welcome_samsung">Samsung Health: Schritte, Trainings, Schlaf und Gewicht</string>
     <string name="welcome_period">Period-Tracker-and-Calendar-Backup: Perioden und Blutungsstärke</string>
     <string name="welcome_privacy">Alles bleibt auf deinem Handy. Die App hat keinen Internetzugriff und sammelt oder teilt keine Daten.</string>
+    <string name="welcome_backup_hint">Tipp: Sichere deine Health-Connect-Daten, bevor du importierst.</string>
     <string name="welcome_start">Los geht\'s</string>
 
     <!-- Connect -->
