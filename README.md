@@ -32,6 +32,14 @@ remove everything this app imported from its menu, but you use it at your own ri
 
 This project is not affiliated with or endorsed by Samsung, Google or SimpleInnovation.
 
+## Install (no developer tools needed)
+
+1. **Back up your Health Connect data first.**
+2. On your phone, open the [Releases page](https://github.com/Najuu/health-history-importer/releases) and download the `.apk` file.
+3. Open the file and allow installing from this source when Android asks (browser or file manager).
+4. Samsung phones: if "Auto Blocker" stops the install, turn it off temporarily (Settings › Security and privacy › Auto Blocker) and **turn it back on afterwards**.
+5. Open "Health History Importer" and follow the steps. It needs Android 9+ and Health Connect.
+
 ## Build
 
 Requirements: Android Studio (or JDK 17+) and the Android SDK.

@@ -9,11 +9,31 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.shimport"
+        applicationId = "io.github.najuu.healthhistoryimporter"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        // Release key lives outside the repo; values come from ~/.gradle/gradle.properties or env vars.
+        val ksPath = (findProperty("HHI_KEYSTORE") as String?) ?: System.getenv("HHI_KEYSTORE")
+        if (ksPath != null) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = (findProperty("HHI_KEYSTORE_PASSWORD") as String?) ?: System.getenv("HHI_KEYSTORE_PASSWORD")
+                keyAlias = (findProperty("HHI_KEY_ALIAS") as String?) ?: System.getenv("HHI_KEY_ALIAS") ?: "release"
+                keyPassword = (findProperty("HHI_KEY_PASSWORD") as String?) ?: System.getenv("HHI_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
     }
 
     buildFeatures {

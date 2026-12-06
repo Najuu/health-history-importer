@@ -19,3 +19,8 @@ dayEntries*.json
 
 # Old personal notes
 README-original.md
+
+# Signing keys: never commit
+*.jks
+*.keystore
+*.p12
