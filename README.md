@@ -23,6 +23,12 @@ Notes:
 - On the last 30 days, entries are skipped where another app already has data for the same time.
 - The menu offers "Remove duplicates on recent days" and "Remove everything this app imported".
 
+## Disclaimer
+
+This app writes into your health records. It is provided "as is", without warranty of any kind.
+**Back up your Health Connect data before importing**, and check the preview carefully. You can
+remove everything this app imported from its menu, but you use it at your own risk.
+
 ## Build
 
 Requirements: Android Studio (or JDK 17+) and the Android SDK.
@@ -47,3 +53,7 @@ Health Connect must be installed (built into Android 14+, from the Play Store on
 Samsung Health is a trademark of Samsung Electronics; Period Tracker and Calendar belongs to SimpleInnovation. Health Connect and Android are
 trademarks of Google LLC. This project is not affiliated with or endorsed by them; the
 names are used only to describe which files and services the app works with.
+
+## License
+
+[MIT](LICENSE)
