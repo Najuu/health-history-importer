@@ -16,7 +16,7 @@ entries when you ask. The full privacy policy is shown in the app (menu › Priv
 | Source | Files | Health Connect data |
 | --- | --- | --- |
 | Samsung Health "Download personal data" folder | `…pedometer_day_summary…csv`, `…exercise…csv`, `…sleep…csv`, `…weight…csv` | Steps (one record per day), exercise sessions, sleep sessions, weight |
-| Period Calendar backup (unzipped) | `cyclesData_device.json`, `dayEntries_device.json` | Menstruation periods (confirmed cycles only), menstruation flow |
+| Period Calendar backup (Play Store app `com.lbrc.PeriodCalendar`, unzipped) | `cyclesData_device.json`, `dayEntries_device.json` | Menstruation periods (confirmed cycles only), menstruation flow |
 
 Notes:
 - Entries that already exist are not written again, so importing twice is safe.
@@ -44,6 +44,6 @@ Health Connect must be installed (built into Android 14+, from the Play Store on
 
 ## Trademarks
 
-Samsung Health is a trademark of Samsung Electronics. Health Connect and Android are
+Samsung Health is a trademark of Samsung Electronics; Period Calendar belongs to its respective publisher. Health Connect and Android are
 trademarks of Google LLC. This project is not affiliated with or endorsed by them; the
 names are used only to describe which files and services the app works with.

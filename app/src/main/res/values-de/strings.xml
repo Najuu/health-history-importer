@@ -51,7 +51,7 @@
     <string name="choose_samsung_title">Samsung Health</string>
     <string name="choose_samsung_body">Wähle die CSV-Dateien aus dem Export-Unterordner (nicht den Ordner Download selbst).</string>
     <string name="choose_folder">Export-Ordner wählen</string>
-    <string name="choose_period_title">Period-Calendar-Backup (cyclesData / dayEntries JSON)</string>
+    <string name="choose_period_title">Period-Calendar-Backup (Google-Play-App com.lbrc.PeriodCalendar)</string>
     <string name="choose_period_body">Wähle beide JSON-Dateien aus dem entpackten Backup.</string>
     <string name="choose_files">Dateien wählen</string>
     <string name="choose_nothing_found">Es wurden keine unterstützten Dateien gefunden. Öffne den Export-Unterordner selbst (z. B. samsunghealth_…) und tippe auf „Diesen Ordner verwenden“, oder wähle mit „Stattdessen Dateien wählen“ die CSV-Dateien direkt aus.</string>
